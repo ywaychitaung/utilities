@@ -1,13 +1,15 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "framework": null,
+    "regions": ["sin1"],
     "installCommand": "npm ci --ignore-scripts",
     "buildCommand": "npm run build",
     "outputDirectory": "public",
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.9.0",
-            "maxDuration": 60
+            "maxDuration": 60,
+            "memory": 1024
         }
     },
     "routes": [
@@ -17,13 +19,19 @@
         { "src": "/robots.txt", "dest": "/robots.txt" },
         { "src": "/(.*)", "dest": "/api/index.php" }
     ],
+    "headers": [
+        {
+            "source": "/build/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        }
+    ],
     "env": {
-        "APP_CONFIG_CACHE": "/tmp/config.php",
-        "APP_EVENTS_CACHE": "/tmp/events.php",
-        "APP_PACKAGES_CACHE": "/tmp/packages.php",
-        "APP_ROUTES_CACHE": "/tmp/routes.php",
-        "APP_SERVICES_CACHE": "/tmp/services.php",
-        "VIEW_COMPILED_PATH": "/tmp",
+        "VIEW_COMPILED_PATH": "/tmp/views",
         "LOG_CHANNEL": "stderr",
         "DB_CONNECTION": "pgsql",
         "DB_PGSQL_EMULATE_PREPARES": "true",

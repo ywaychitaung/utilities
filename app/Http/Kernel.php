@@ -2,7 +2,6 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\ForceHttps;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -23,8 +22,7 @@ class Kernel extends HttpKernel
      */
     protected $middlewareGroups = [
         'web' => [
-            // other web middlewares
-            ForceHttps::class,
+            //
         ],
 
         'api' => [

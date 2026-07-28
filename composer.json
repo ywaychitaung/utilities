@@ -55,6 +55,9 @@
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi"
         ],
+        "post-install-cmd": [
+            "@php -r \"if (getenv('VERCEL') || getenv('VERCEL_ENV')) { passthru('composer run-script vercel --no-interaction'); }\""
+        ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite"
@@ -66,7 +69,7 @@
             "@php artisan view:cache"
         ],
         "vercel": [
-            "rm -f bootstrap/cache/services.php bootstrap/cache/packages.php 2>/dev/null || true",
+            "rm -f bootstrap/cache/services.php bootstrap/cache/packages.php bootstrap/cache/config.php bootstrap/cache/routes-v7.php 2>/dev/null || true",
             "@php artisan package:discover --ansi"
         ],
         "vercel:migrate": [
