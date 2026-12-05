@@ -7,6 +7,7 @@ import Navigation from '@/Components/Navigation.vue'
 import FAQs from '@/Components/FAQs.vue'
 import Card from '@/Components/Card.vue'
 import Footer from '@/Components/Footer.vue'
+import ArchivedModal from '@/Components/ArchivedModal.vue'
 import {
     FingerPrintIcon,
     EyeSlashIcon,
@@ -21,6 +22,8 @@ function handleTabChange(tab) {
 </script>
 
 <template>
+    <ArchivedModal />
+
     <Navigation @tab-change="handleTabChange" />
 
     <!-- Update conditional rendering -->
